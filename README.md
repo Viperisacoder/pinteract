@@ -1,69 +1,67 @@
-# React + TypeScript + Vite
+# Pinteract - Interactive Pinning App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pinteract is a modern web application that allows users to create projects with images and place interactive pins with comments and color coding. It's built with React, TypeScript, and Vite for a fast and responsive user experience.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Create projects with custom names and uploaded images
+- Place pins on images with precise positioning
+- Add comments to pins with color coding (red, blue, green, yellow)
+- Responsive design that works on desktop and mobile devices
+- User authentication (with Supabase integration)
+- Persistent data storage (with Supabase integration)
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19.x
+- TypeScript
+- Vite
+- React Router DOM 7.x
+- Styled Components 6.x
+- Zustand 5.x for state management
+- React Color for color picking
+- Supabase for authentication and database (optional)
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+1. Clone the repository
+   ```bash
+   git clone https://github.com/yourusername/pinteract.git
+   cd pinteract
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+
+3. Start the development server
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to http://localhost:5173
+
+## Supabase Setup (Optional)
+
+To enable authentication and database functionality:
+
+1. Create a Supabase account at https://supabase.com
+2. Create a new project
+3. Set up the following tables:
+   - projects (id, name, image_url, created_at, user_id)
+   - pins (id, project_id, x, y, color, comment, reference_image, created_at)
+   - profiles (id, email, name, avatar_url, updated_at)
+4. Create a `.env` file in the project root with your Supabase credentials:
+   ```
+   VITE_SUPABASE_URL=your-supabase-url
+   VITE_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+## Building for Production
+
+```bash
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The build output will be in the `dist` directory, ready to be deployed to your hosting provider of choice.
